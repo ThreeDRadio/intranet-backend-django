@@ -44,7 +44,8 @@ CORS_ALLOW_HEADERS = list(default_headers) + env.list(
 )
 API_PREFIX = env("API_PREFIX", default="/")
 CORS_ORIGIN_ALLOW_ALL = env.bool("CORS_ORIGIN_ALLOW_ALL", default=False)
-DOWNLOAD_BASE_PATH = env("DOWNLOAD_BASE_PATH", default="/")
+DOWNLOAD_BASE_PATH = env("DOWNLOAD_BASE_PATH", default="/data/")
+MSG_BANK_BASE_PATH = env("MSG_BANK_BASE_PATH", default="/data/")
 DOWNLOAD_X_SENDFILE = env.bool("DOWNLOAD_X_SENDFILE", default=False)
 STATIC_URL = env("STATIC_URL", default="/static/")
 
