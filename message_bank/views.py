@@ -8,6 +8,7 @@ from message_bank.serializers import MessageSerializer, MessageTypeSerializer
 from session.permissions import IsAuthenticatedOrWhitelist
 from rest_framework.response import Response
 
+
 class MessagesViewSet(viewsets.ModelViewSet):
     permission_classes = [
         IsAuthenticatedOrWhitelist,

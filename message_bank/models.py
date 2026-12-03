@@ -8,6 +8,7 @@
 from django.db import models
 from django.conf import settings
 
+
 class Message(models.Model):
     code = models.CharField(primary_key=True, max_length=6)
     title = models.CharField(max_length=30)
@@ -25,10 +26,7 @@ class Message(models.Model):
 
     @property
     def path(self):
-        return (
-            settings.MSG_BANK_BASE_PATH
-            + f"msg/{self.type[:12]}/{self.filename}"
-        )
+        return settings.MSG_BANK_BASE_PATH + f"msg/{self.type[:12]}/{self.filename}"
 
 
 class Playlog(models.Model):
