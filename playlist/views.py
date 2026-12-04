@@ -238,6 +238,11 @@ class ShowViewSet(viewsets.ModelViewSet):
             .filter(female=True)
             .count()
         )
+        newReleases = (
+            PlaylistEntry.objects.filter(playlist__show=show)
+            .filter(newRelease=True)
+            .count()
+        )
         artists = (
             PlaylistEntry.objects.filter(playlist__show=show).distinct("artist").count()
         )
@@ -247,6 +252,7 @@ class ShowViewSet(viewsets.ModelViewSet):
         lq = {"name": "Local", "value": local}
         aq = {"name": "Australian", "value": australian}
         fq = {"name": "Female", "value": female}
+        nrq = {"name": "New Releases", "value": newReleases}
 
         if targets:
             if show.customQuotas:
@@ -278,7 +284,7 @@ class ShowViewSet(viewsets.ModelViewSet):
                 aq["target"] = math.floor(tracks * (defaultAusTarget / 100.0))
                 fq["target"] = math.floor(tracks * (defaultFemTarget / 100.0))
 
-        data = (total, unique, lq, aq, fq)
+        data = (total, unique, lq, aq, fq, nrq)
 
         serializer = ShowStatisticsSerializer(
             data, context={"request": request}, many=True
