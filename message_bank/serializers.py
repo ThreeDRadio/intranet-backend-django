@@ -15,7 +15,7 @@ class MessageSerializer(serializers.ModelSerializer):
             "expirydate",
             "fldproducer",
             "duration",
-            "available"
+            "available",
         )
 
 
