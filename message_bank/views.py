@@ -1,7 +1,12 @@
 import os
+from django.http import HttpResponse
 import django_filters
+from django.conf import settings
+
 from rest_framework import filters, viewsets
 from rest_framework.decorators import action
+from downloads.models import DownloadLink
+from django.shortcuts import get_object_or_404
 from message_bank.filters import MessagesFilter
 from message_bank.models import Message, MessageType
 from message_bank.serializers import MessageSerializer, MessageTypeSerializer
@@ -35,8 +40,21 @@ class MessagesViewSet(viewsets.ModelViewSet):
         with open(os.path.join(directory, file.name), "wb") as destination:
             for chunk in file.chunks():
                 destination.write(chunk)
+        msg.filename = file.name
+        msg.save()
         serializer = MessageSerializer(msg)
         return Response(serializer.data)
+
+    @action(detail=True)
+    def download(self, request, pk=None):
+        msg = get_object_or_404(Message, pk=pk)
+        path = settings.MSG_BANK_BASE_PATH + "msg/" + msg.type + "/" + msg.filename
+        link = DownloadLink(name=msg.code, path=path)
+        link.save()
+        finalUrl = request.build_absolute_uri(
+            settings.API_PREFIX + "download/" + str(link.id) + "/"
+        )
+        return HttpResponse('{"url":"' + finalUrl + '"}')
 
 
 class MessageTypesViewSet(viewsets.ModelViewSet):
