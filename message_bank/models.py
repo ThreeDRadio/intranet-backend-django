@@ -28,7 +28,7 @@ class Message(models.Model):
 
     @property
     def path(self):
-        return settings.MSG_BANK_BASE_PATH + f"msg/{self.type[:12]}/{self.filename}"
+        return settings.MSG_BANK_BASE_PATH + f"msg/{self.type.lower()}/{self.filename}"
 
     @property
     def available(self):
