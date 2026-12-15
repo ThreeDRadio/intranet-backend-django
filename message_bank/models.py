@@ -9,6 +9,7 @@ import os
 
 from django.db import models
 from django.conf import settings
+from django.utils import timezone
 
 
 class Message(models.Model):
@@ -20,7 +21,7 @@ class Message(models.Model):
     filename = models.CharField(max_length=32)
     fldproducer = models.CharField(max_length=50, blank=True, null=True)
     duration = models.IntegerField(blank=True, null=True)
-    created = models.DateTimeField(blank=True, null=True)
+    created = models.DateTimeField(blank=True, null=True, default=timezone.now)
 
     class Meta:
         managed = False
