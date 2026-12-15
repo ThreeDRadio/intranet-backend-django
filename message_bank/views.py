@@ -48,7 +48,9 @@ class MessagesViewSet(viewsets.ModelViewSet):
     @action(detail=True)
     def download(self, request, pk=None):
         msg = get_object_or_404(Message, pk=pk)
-        path = settings.MSG_BANK_BASE_PATH + "msg/" + msg.type.lower() + "/" + msg.filename
+        path = (
+            settings.MSG_BANK_BASE_PATH + "msg/" + msg.type.lower() + "/" + msg.filename
+        )
         link = DownloadLink(name=msg.code, path=path)
         link.save()
         finalUrl = request.build_absolute_uri(
