@@ -6,9 +6,11 @@
 #   * Remove `managed = False` lines if you wish to allow Django to create, modify, and delete the table
 # Feel free to rename the models, but don't rename db_table values or field names.
 import os
+from time import timezone
 
 from django.db import models
 from django.conf import settings
+from django.utils import timezone
 
 
 class Message(models.Model):
@@ -20,7 +22,7 @@ class Message(models.Model):
     filename = models.CharField(max_length=32)
     fldproducer = models.CharField(max_length=50, blank=True, null=True)
     duration = models.IntegerField(blank=True, null=True)
-    created = models.DateTimeField(blank=True, null=True)
+    created = models.DateTimeField(blank=True, null=True, default=timezone.now)
 
     class Meta:
         managed = False
