@@ -5,7 +5,7 @@ from message_bank.models import Message, MessageType
 
 class MessageSerializer(serializers.ModelSerializer):
     available = serializers.ReadOnlyField()
-    
+
     class Meta:
         model = Message
         fields = (
